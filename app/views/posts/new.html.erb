@@ -1,0 +1,30 @@
+<% if @post.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@post.errors.count, "error") %> prohibited this user from posting</h2>
+
+      <ul>
+      <% @post.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+<h2>New post</h2>
+
+<%= form_with model: @post do |f|%>
+
+    <div>
+        <%=f.label :title, "Title"%>
+        <%=f.text_field :title, value: "My cool new post"%>
+    </div>
+
+    <div>
+        <%=f.label :body, "Body"%>
+        <%=f.textarea :body, size: "70x5", value: "Some cool sentences"%>
+    </div>
+
+    <div>
+        <%= f.submit "Submit post"%>
+    </div>
+<%end%>
