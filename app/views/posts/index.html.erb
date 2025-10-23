@@ -3,7 +3,13 @@
 <ul>
     <% @posts.each do |post|%>
     <li>
-        <%= link_to post.title, post%>
+        <%= post.title%><br/>
+        <%= post.body%>
+        <%if user_signed_in?%>
+        <p>Posted by: <%=post.user.username%> </p>
+        <%else%>
+        <p>Posted by: Ghost<%=rand(1..10)%> </p>
+        <%end%>
     </li>
     <%end%>
 </ul>
