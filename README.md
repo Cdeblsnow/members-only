@@ -1,24 +1,10 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This rails app allows to create user and posts once an user is logged in.
+Users can see the username of the author of the post while guest in the page cannot.
 
 Things you may want to cover:
 
-* Ruby version
+* ruby 3.3.5
 
-* System dependencies
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
