@@ -1,18 +1,18 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, only: [ :new, :create ]
 
   def index
     @posts = Post.all
   end
   def new
-    @post = Post.new
+    @post = current_user.posts.build
   end
 
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.build(post_params)
 
     if @post.save
-      redirect_to @post
+      redirect_to root_path, status: :see_other
     else
       render :new, status: :unprocessable_entity
     end
